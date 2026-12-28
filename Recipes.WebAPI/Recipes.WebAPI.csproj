@@ -16,7 +16,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BL\BL.csproj" />
-    <ProjectReference Include="..\Recipes.Entities\Recipes.Entities.csproj" />
   </ItemGroup>
 
 </Project>

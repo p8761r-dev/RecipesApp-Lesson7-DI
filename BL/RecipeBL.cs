@@ -8,33 +8,23 @@ using Recipes.Entities;
 
 namespace BL
 {
-    public class RecipeBL
+    public class RecipeBL : IRecipeBL
     {
-        private readonly RecipeDAL _recipeDal = new RecipeDAL();
+        private readonly IRecipeDAL _recipeDal;
 
-        public List<Recipe> GetAll()
+        public RecipeBL(IRecipeDAL recipeDAL)
         {
-            return _recipeDal.GetAll();
+            _recipeDal = recipeDAL;
         }
 
-        public void AddNew(Recipe newRecipe)
-        {
-            _recipeDal.AddNew(newRecipe);
-        }
+        public List<Recipe> GetAll() => _recipeDal.GetAll();
 
-        public Recipe? GetById(int id)
-        {
-            return _recipeDal.GetById(id);
-        }
+        public void AddNew(Recipe newRecipe) => _recipeDal.AddNew(newRecipe);
 
-        public bool Update(Recipe recipe)
-        {
-            return _recipeDal.Update(recipe);
-        }
+        public Recipe? GetById(int id) => _recipeDal.GetById(id);
 
-        public bool Delete(int id)
-        {
-            return _recipeDal.Delete(id);
-        }
+        public bool Update(Recipe recipe) => _recipeDal.Update(recipe);
+
+        public bool Delete(int id) => _recipeDal.Delete(id);
     }
 }

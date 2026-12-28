@@ -10,6 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using BL;
+using DAL;
 
 namespace UI
 {
@@ -18,7 +19,7 @@ namespace UI
     /// </summary>
     public partial class MainWindow : Window
     {
-        private readonly RecipeBL _recipeBl = new RecipeBL();
+        private readonly RecipeBL _recipeBl = new RecipeBL(new RecipeDAL());
 
         public MainWindow()
         {

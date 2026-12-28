@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using BL;
+using DAL;
 using Recipes.Entities;
 
 namespace UI
@@ -21,7 +22,7 @@ namespace UI
     /// </summary>
     public partial class AddRecipeWindow : Window
     {
-        private readonly RecipeBL _recipeBl = new RecipeBL();
+        private readonly RecipeBL _recipeBl = new RecipeBL(new RecipeDAL());
 
         public AddRecipeWindow()
         {

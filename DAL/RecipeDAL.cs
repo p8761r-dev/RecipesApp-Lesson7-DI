@@ -8,7 +8,7 @@ using Recipes.Entities;
 
 namespace DAL
 {
-    public class RecipeDAL
+    public class RecipeDAL : IRecipeDAL
     {
         public List<Recipe> GetAll()
         {
